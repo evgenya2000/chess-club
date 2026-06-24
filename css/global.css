@@ -22,10 +22,11 @@ main {
     width: 100%;
     display: flex;
     flex-direction: column;
+    align-items: center;
+    overflow: hidden;
 }
 
 section {
-    margin: 0 auto;
 
     @media screen and (max-width: 767px) {
 

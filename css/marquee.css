@@ -1,27 +1,35 @@
 .marquee-container {
+  display: flex;
   overflow: hidden;
   white-space: nowrap;
   width: 100%;
   background-color: #F54932;
-  color: #ffff;
+  color: #fff;
   padding: 18px 0;
+  position: relative;
 }
 
-.marquee-content {
+.marquee-track {
   display: flex;
-  flex-direction: row;
   align-items: center;
-  width: max-content;
+  flex-shrink: 0;
+  white-space: nowrap;
+  font-family: inherit;
+  font-size: inherit;
   will-change: transform;
-  animation: scroll 25s linear infinite;
-  transform: translateZ(0);
   backface-visibility: hidden;
 }
 
-.marquee-set {
-  display: flex;
-  flex-direction: row;
-  align-items: center;
+/* Первая дорожка стартует за правым краем */
+.track-1 {
+  animation: marquee1 25s infinite linear;
+  animation-delay: -25s;
+}
+
+/* Вторая дорожка стартует из центра */
+.track-2 {
+  animation: marquee2 25s infinite linear;
+  animation-delay: -12.5s; /* ровно половина длительности */
 }
 
 .circle {
@@ -29,15 +37,24 @@
   min-width: 6px;
   min-height: 6px;
   border-radius: 50%;
-  background-color: #ffff;
+  background-color: #fff;
   margin: 0 12px;
 }
 
-@keyframes scroll {
+@keyframes marquee1 {
   0% {
-    transform: translate(0, 0);
+    transform: translateX(100%);
   }
   100% {
-    transform: translate(-50%, 0);
+    transform: translateX(-100%);
+  }
+}
+
+@keyframes marquee2 {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-200%);
   }
 }
